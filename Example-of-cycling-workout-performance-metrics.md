@@ -1,3 +1,4 @@
+```
 {'average_summaries': [{'display_name': 'Avg Output',
                         'display_unit': 'watts',
                         'slug': 'avg_output',
@@ -354,3 +355,4 @@
                 'display_unit': 'kcal',
                 'slug': 'calories',
                 'value': 686}]}
+```
