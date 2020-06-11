@@ -1,3 +1,4 @@
+Below is sample json output for the performance metrics of a ride as returned by the Peloton API
 ```
 {'average_summaries': [{'display_name': 'Avg Output',
                         'display_unit': 'watts',
