@@ -1,3 +1,6 @@
+Below is sample json output for the performance metrics of an outdoor run as returned by the Peloton API
+
+
 ```
 {'average_summaries': [{'display_name': 'Avg Pace',
                         'display_unit': 'min/mi',
