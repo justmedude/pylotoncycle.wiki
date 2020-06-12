@@ -1,0 +1,1 @@
+`/api/ride/:id/details `
