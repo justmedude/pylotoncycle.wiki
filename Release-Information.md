@@ -10,7 +10,7 @@ On a debian base host, ensure the python build dependencies are installed:
 apt install python3-setuptools python3-wheel twine
 ```
 
-Increment the version number in `setup.py`
+Increment the version number in `setup.py` and commit
 
 Build the new packages:
 ```
