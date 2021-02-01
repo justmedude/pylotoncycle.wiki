@@ -1,4 +1,4 @@
-This page is mostly a reminder about how to release a new version of this module since:
+This page is mostly a reminder about how to release a new version of this module since I don't do it that often:
 
 References: https://realpython.com/pypi-publish-python-package/
 
