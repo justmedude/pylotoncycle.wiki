@@ -22,7 +22,12 @@ Test out uploading to test.pypi.org:
 twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
 
-Finally, upload to mainline pypi
+Test out the updated module via the following:
+```
+pip install --index-url https://test.pypi.org/simple/ pylotoncycle
+```
+
+If everything looks good, upload to mainline pypi
 ```
 twine upload dist/*
 ```
