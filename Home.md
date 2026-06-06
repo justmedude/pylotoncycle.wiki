@@ -3,8 +3,8 @@ Welcome to the pylotoncycle wiki!
 Below are representative, redacted examples of the performance metrics output.
 The values preserve structure and units while identity-bearing fields are
 obfuscated.
-[Cycling](Example-of-cycling-workout-performance-metrics)
-[Outdoor Running](Example-of-outdoor-running-workout-performance-metrics)
+* [Cycling](Example-of-cycling-workout-performance-metrics)
+* [Outdoor Running](Example-of-outdoor-running-workout-performance-metrics)
 
 Live API call examples:
 [Live API Call Examples](Live-API-Call-Examples)
