@@ -1,9 +1,13 @@
 Welcome to the pylotoncycle wiki!
 
-Below are some examples of the performance metrics output:  
-[Cycling](Example-of-cycling-workout-performance-metrics)  
+Below are representative, redacted examples of the performance metrics output.
+The values preserve structure and units while identity-bearing fields are
+obfuscated.
+[Cycling](Example-of-cycling-workout-performance-metrics)
 [Outdoor Running](Example-of-outdoor-running-workout-performance-metrics)
 
-Information on how to release pylotoncycle since it's relatively infrequent that I need to exercise this muscle.
+Current release instructions:
 
 [Release Information](Release-Information)
+
+For endpoint coverage notes, see the current library code and the release notes in the wiki history.
