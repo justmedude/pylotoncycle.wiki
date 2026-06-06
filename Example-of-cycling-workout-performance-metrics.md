@@ -1,15 +1,82 @@
 # Cycling Workout Performance Metrics
 
-This is a representative sample of the payload returned by
-`GetWorkoutMetricsById(...)`. It preserves the structure, units, and segment
-flow of the real response while redacting identity-bearing fields and
-truncating large arrays.
+This page shows a compact live sample returned by `GetWorkoutMetricsById(...)`
+and a smaller parsed example from `ParseMetricsData(...)`. It preserves the
+structure, units, and segment flow of the real response while redacting
+identity-bearing fields and truncating large arrays.
 
 Redaction rules used here:
 - IDs are replaced with placeholders like `<workout_id>` and `<segment_id>`.
 - Long metric arrays are shortened with `...`.
 - Public ride/instructor names are left intact when they are part of the API
   payload.
+
+Live sample return:
+
+```python
+{
+    "average_summaries": [
+        {"display_name": "Avg Output", "display_unit": "watts", "value": 118, "slug": "avg_output"},
+        {"display_name": "Avg Cadence", "display_unit": "rpm", "value": 92, "slug": "avg_cadence"},
+    ],
+    "duration": 1200,
+    "has_apple_watch_metrics": False,
+    "is_class_plan_shown": True,
+    "is_location_data_accurate": None,
+    "location_data": [],
+    "metrics": [
+        {
+            "average_value": 118,
+            "display_name": "Output",
+            "display_unit": "watts",
+            "max_value": 159,
+            "slug": "output",
+            "values": [72, 87, 86, 100, 127, 131, "..."],
+        },
+        {
+            "average_value": 92,
+            "display_name": "Cadence",
+            "display_unit": "rpm",
+            "max_value": 101,
+            "slug": "cadence",
+            "values": [95, 95, 95, 95, 97, 98, "..."],
+        },
+        {
+            "average_value": 37,
+            "display_name": "Resistance",
+            "display_unit": "%",
+            "max_value": 42,
+            "slug": "resistance",
+            "values": [30, 32, 32, 34, 37, 37, "..."],
+        },
+    ],
+    "performance_graph_available": True,
+    "seconds_since_pedaling_start": [1, 51, 101, 151, 201, 251, "..."],
+    "segment_list": [
+        {
+            "id": "<segment_id>",
+            "length": 240,
+            "start_time_offset": 0,
+            "metrics_type": "cycling",
+            "name": "Warm Up",
+        },
+        {
+            "id": "<segment_id>",
+            "length": 900,
+            "start_time_offset": 240,
+            "metrics_type": "cycling",
+            "name": "Cycling",
+        },
+        {
+            "id": "<segment_id>",
+            "length": 60,
+            "start_time_offset": 1140,
+            "metrics_type": "cycling",
+            "name": "Cool Down",
+        },
+    ],
+}
+```
 
 ```python
 {
@@ -124,28 +191,33 @@ Redaction rules used here:
 
 The parsed structure produced by `ParseMetricsData(...)` is much smaller:
 
+Parsed sample:
+
 ```python
 {
     1: {
-        "output": 138,
-        "cadence": 98,
-        "resistance": 39,
-        "speed": 18.5,
+        "output": 72,
+        "cadence": 95,
+        "resistance": 30,
+        "speed": 14.2,
+        "heart_rate": 111,
         "segment": "Warm Up",
     },
     51: {
-        "output": 165,
-        "cadence": 84,
-        "resistance": 46,
-        "speed": 19.8,
-        "segment": "Main Set",
+        "output": 87,
+        "cadence": 95,
+        "resistance": 32,
+        "speed": 15.3,
+        "heart_rate": 113,
+        "segment": "Warm Up",
     },
     101: {
-        "output": 92,
-        "cadence": 85,
-        "resistance": 37,
-        "speed": 17.2,
-        "segment": "Cool Down",
+        "output": 86,
+        "cadence": 95,
+        "resistance": 32,
+        "speed": 15.3,
+        "heart_rate": 119,
+        "segment": "Warm Up",
     },
 }
 ```

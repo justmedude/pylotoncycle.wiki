@@ -10,11 +10,23 @@ Redaction rules used here:
 - Lat/lon values are rounded and represented as generic coordinates.
 - Long coordinate arrays are shortened with `...`.
 
+Sample return:
+
 ```python
 {
     "average_summaries": [
-        {"display_name": "Avg Pace", "display_unit": "min/mi", "slug": "avg_pace", "value": 11.11},
-        {"display_name": "Avg Speed", "display_unit": "mph", "slug": "avg_speed", "value": 5.4},
+        {
+            "display_name": "Avg Pace",
+            "display_unit": "min/mi",
+            "slug": "avg_pace",
+            "value": 11.11,
+        },
+        {
+            "display_name": "Avg Speed",
+            "display_unit": "mph",
+            "slug": "avg_speed",
+            "value": 5.4,
+        },
     ],
     "duration": 1200,
     "has_apple_watch_metrics": False,
@@ -85,7 +97,9 @@ Redaction rules used here:
 ```
 
 The parsed structure produced by `ParseMetricsData(...)` keeps only the
-per-second coordinates and segment metadata:
+per-second coordinates and segment metadata.
+
+Parsed sample:
 
 ```python
 {
