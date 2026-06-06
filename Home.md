@@ -6,7 +6,6 @@ obfuscated.
 * [Cycling](Example-of-cycling-workout-performance-metrics)
 * [Outdoor Running](Example-of-outdoor-running-workout-performance-metrics)
 
-Live API call examples:
 [Live API Call Examples](Live-API-Call-Examples)
 
 Current release instructions:
