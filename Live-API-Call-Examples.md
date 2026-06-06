@@ -1,0 +1,204 @@
+# Live API Call Examples
+
+These examples were captured from a live authenticated client created with the
+local username/password auth file. Personal identifiers are omitted; the goal
+here is to show the call pattern and the shape of the returned payloads.
+
+## Account Calls
+
+```python
+client.GetMe()
+```
+
+Returns the current user record with profile, subscription, workout, and
+relationship fields.
+
+```python
+client.GetSettings()
+```
+
+Returns user settings such as privacy, units, language preferences, and device
+flags.
+
+```python
+client.GetUserOverviewById()
+```
+
+Returns a summary object with:
+
+- `workout_counts`
+- `first_party_or_partner_3p_workout_counts`
+- `streaks`
+- `personal_records`
+- `achievement_counts`
+
+```python
+client.GetAchievementsById()
+```
+
+Returns a payload with a top-level `categories` list.
+
+```python
+client.GetActivityCalendarById()
+```
+
+Returns a payload with a top-level `months` list.
+
+```python
+client.GetFollowingById()
+```
+
+Returns a paged collection. On the live account used for testing, the first
+page returned:
+
+- `count = 20`
+- `total = 30`
+- `page = 0`
+- `page_count = 2`
+
+```python
+client.GetSubscriptions()
+client.GetReferralHistoryById()
+```
+
+Both return account-level objects. `GetSubscriptions()` returns subscription
+groupings; `GetReferralHistoryById()` returns referral code and usage details.
+
+## Reference and Discovery
+
+```python
+client.GetBrowseCategories(library_type="on_demand")
+```
+
+Returns a payload with a top-level `browse_categories` list.
+
+```python
+client.GetInstructors()
+```
+
+Returns a paged instructor collection. On the live account used for testing,
+the collection returned:
+
+- `count = 57`
+- `total = 57`
+- `page_count = 1`
+
+```python
+client.GetRideMetadataMappings()
+```
+
+Returns a mapping object with keys such as:
+
+- `class_types`
+- `content_focus_labels`
+- `content_formats`
+- `difficulty_levels`
+- `fitness_disciplines`
+- `instructors`
+
+```python
+client.GetArchivedRides(limit=1)
+client.GetLiveRides(limit=1)
+```
+
+Both return paged ride collections. The archived feed included the familiar
+`data`, `count`, `total`, `page`, `page_count`, and filter metadata fields.
+The live feed returned a similar collection with `rides`/`data`-style metadata.
+
+```python
+client.GetRideDetailsById(ride_id)
+```
+
+Returns a rich ride detail container with:
+
+- `ride`
+- `playlist`
+- `segments`
+- `target_metrics_data`
+- `target_class_metrics`
+- `averages`
+- `related_rides`
+
+```python
+client.GetRecentFollowingWorkoutsByRideId(ride_id, limit=1)
+```
+
+Returns a paged collection. On the sample ride I tested, the collection was
+empty:
+
+- `count = 0`
+- `total = 0`
+- `page_count = 0`
+
+```python
+client.GetRideFilters(library_type="on_demand")
+```
+
+Under the tested parameters, this returned the API error payload shape rather
+than a collection:
+
+- `status`
+- `error_code`
+- `message`
+- `details`
+- `subcode`
+
+That is useful to keep in mind if we decide to document or wrap this endpoint
+more explicitly.
+
+## Workout Calls
+
+```python
+workout_list = client.GetWorkoutList(1)
+workout_id = workout_list[0]["id"]
+workout_detail = client.GetWorkoutById(workout_id)
+metrics = client.GetWorkoutMetricsById(workout_id)
+parsed = client.ParseMetricsData(metrics)
+```
+
+The workout detail payload includes the workout record plus a nested `ride`
+object. The metrics payload includes:
+
+- `average_summaries`
+- `metrics`
+- `seconds_since_pedaling_start`
+- `segment_list`
+- `location_data`
+- `target_metrics_performance_data`
+
+`ParseMetricsData(...)` converts that into a second-indexed dictionary. On the
+sample workout used for this page, the parsed result had 25 entries.
+
+Important call note: `GetWorkoutSummaryById()` and `GetWorkoutMetricsById()`
+expect a workout ID, not a ride ID. Calling them with a ride ID returns the
+standard API error payload instead of workout data.
+
+## User Search
+
+```python
+client.SearchUsers(client.username, limit=1)
+client.GetUserByIdOrUsername(client.username, is_onboarded="true")
+```
+
+`SearchUsers(...)` returns a paged search collection. For the live test query,
+the response returned `count = 1` and `total = 7`.
+
+`GetUserByIdOrUsername(...)` returns a full user record when called with a
+username or user ID.
+
+## Challenges
+
+```python
+client.GetCurrentChallenges(True)
+client.GetUpcomingChallenges(False)
+```
+
+Both return a challenge container with:
+
+- `challenges`
+- `next`
+- `previous`
+- `user`
+
+On the live account used for testing, the challenge list was empty.
+
